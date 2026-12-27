@@ -31,4 +31,38 @@ async function updateSpelers() {
 
 updateSpelers();
 setInterval(updateSpelers, 60000);
+</script><div style="background:#222;color:white;padding:20px;
+border-radius:15px;text-align:center;margin:20px;">
+  <h2>🎮 WarforgeSMP Serverstatus</h2>
+  <h2 id="serverstatus">⏳ Controleren...</h2>
+</div>
+
+<script>
+async function checkServer() {
+  const status = document.getElementById("serverstatus");
+
+  try {
+    const response = await fetch(
+      "https://api.mc-status.com/v1/status/java/warfrogesmp.minehut.gg"
+    );
+
+    if (!response.ok) throw new Error("API-fout");
+
+    const data = await response.json();
+
+    if (data.online) {
+      status.textContent = "🟢 SERVER ONLINE";
+      status.style.color = "#00ff88";
+    } else {
+      status.textContent = "🔴 SERVER OFFLINE";
+      status.style.color = "#ff4444";
+    }
+  } catch (error) {
+    status.textContent = "⚠️ Status onbekend";
+    status.style.color = "#ffcc00";
+  }
+}
+
+checkServer();
+setInterval(checkServer, 60000);
 </script></body></html>
