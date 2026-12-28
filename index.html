@@ -46,5 +46,19 @@ function vipInfo() {
     "the Minecraft server is connected."
   );
 }
+</script><div style="text-align:center; color:white;">
+  👀 Websitebezoeken:
+  <span id="bezoeken">Laden...</span>
+</div>
+
+<script>
+fetch("https://api.counterapi.dev/v1/warfrogesmp/bezoeken/up")
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("bezoeken").textContent = data.count;
+  })
+  .catch(() => {
+    document.getElementById("bezoeken").textContent = "Niet beschikbaar";
+  });
 </script></body></html>
 
